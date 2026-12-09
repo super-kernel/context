@@ -20,6 +20,7 @@ composer require super-kernel/context
 - `ApplicationContext::setContainer()`，把进程的容器设置为任意 PSR-11 容器。
 - `Context::get()`、`has()`、`set()` 和 `clear()`，以静态方式访问当前执行的值。
 - 每个 Swoole 协程和 Swoole 线程各自的值，其他情况下为进程范围的值，每次调用都重新选择。
+- `DiagnosticContext::set()`、`remove()`、`all()` 和 `clear()`，描述当前执行的命名字段，例如它正在处理的请求；SuperKernel 的日志器会把它们附加到每条记录上。
 
 它不会：
 
@@ -73,6 +74,7 @@ bool(false)
 | --- | --- | --- |
 | `SuperKernel\Context\ApplicationContext` | 类 | `getContainer()` 返回进程的容器；`setContainer()` 替换它。 |
 | `SuperKernel\Context\Context` | 类 | 静态的 `get()`、`has()`、`set()` 和 `clear()`，访问当前协程、线程或进程的值。 |
+| `SuperKernel\Context\DiagnosticContext` | 类 | 静态的 `set()`、`remove()`、`all()` 和 `clear()`，访问当前协程、线程或进程的诊断字段。 |
 
 ## 需要了解的行为
 
@@ -80,6 +82,8 @@ bool(false)
 - 创建容器失败时，`getContainer()` 抛出 `SuperKernel\Context\Exception\ContainerInitializationException`，消息为 `Unable to initialize the application container through SuperKernel\Di\Provider\ContainerProvider.`，并以失败原因作为其前一个异常（previous），例如缺少 `skernel build` 时的 `BuildRequiredException`。之后的调用会再次尝试。
 - `Context` 优先使用当前的 Swoole 协程，然后是当前的 Swoole 线程，最后是进程。在协程之外存储的值会在进程的整个生命周期内保留，直到你清除它们。
 - `has()` 对保存了 `null` 的键也报告存在；只有键不存在时，`get()` 才返回给定的默认值。
+- 诊断字段的名称是以点分隔的小写单词，例如 `tenant.id`，值是字符串；其他名称会抛出 `InvalidArgumentException`，消息为 `Diagnostic field name "<name>" must be lowercase words separated by dots, such as "tenant.id".`。`all()` 按字段首次设置的顺序返回它们。
+- 诊断字段与 `Context` 的值属于同一个执行上下文，因此 `Context::clear()` 也会清除它们；新协程开始时没有任何字段，即使它的父协程有。字段内容会出现在这次执行的每条日志记录里，请不要放入密钥和个人数据。
 
 ## 文档
 
