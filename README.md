@@ -20,6 +20,7 @@ The package has no requirement beyond PHP. With the Swoole extension (`>=6.2.3 <
 - `ApplicationContext::setContainer()`, which sets the process's container to any PSR-11 container.
 - `Context::get()`, `has()`, `set()`, and `clear()`, static access to values of the current execution.
 - Separate values for each Swoole coroutine and Swoole thread, and process-wide values elsewhere, chosen anew on every call.
+- `DiagnosticContext::set()`, `remove()`, `all()`, and `clear()`, named fields that describe the current execution, such as the request it serves; the SuperKernel logger appends them to every record.
 
 It does not:
 
@@ -73,6 +74,7 @@ bool(false)
 | --- | --- | --- |
 | `SuperKernel\Context\ApplicationContext` | Class | `getContainer()` returns the process's container; `setContainer()` replaces it. |
 | `SuperKernel\Context\Context` | Class | Static `get()`, `has()`, `set()`, and `clear()` for values of the current coroutine, thread, or process. |
+| `SuperKernel\Context\DiagnosticContext` | Class | Static `set()`, `remove()`, `all()`, and `clear()` for the diagnostic fields of the current coroutine, thread, or process. |
 
 ## Behavior to know
 
@@ -80,6 +82,8 @@ bool(false)
 - When creating the container fails, `getContainer()` raises `SuperKernel\Context\Exception\ContainerInitializationException` with the message `Unable to initialize the application container through SuperKernel\Di\Provider\ContainerProvider.` and the cause as its previous exception, such as the `BuildRequiredException` of a missing `skernel build`. A later call tries again.
 - `Context` uses the current Swoole coroutine first, then the current Swoole thread, then the process. Values stored outside a coroutine stay for the life of the process until you clear them.
 - `has()` reports a key that holds `null`; `get()` returns the given default only for a missing key.
+- A diagnostic field name is lowercase words separated by dots, such as `tenant.id`, and its value is a string; another name raises `InvalidArgumentException` with the message `Diagnostic field name "<name>" must be lowercase words separated by dots, such as "tenant.id".` `all()` returns the fields in the order they were first set.
+- Diagnostic fields live in the same execution context as `Context` values, so `Context::clear()` clears them too, and a new coroutine starts without fields even when its parent has some. Fields hold what you choose to show in every log record of that execution; leave secrets and personal data out.
 
 ## Documentation
 
