@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use SuperKernel\Context\Context;
 use SuperKernel\Context\Context\ProcessContext;
+use SuperKernel\Context\Context\ThreadContext;
 use SuperKernel\Context\DiagnosticContext;
 use Swoole\Coroutine as SwooleCoroutine;
 
@@ -20,12 +21,12 @@ final class DiagnosticContextTest extends TestCase
 {
     protected function setUp(): void
     {
-        new ReflectionProperty(ProcessContext::class, 'values')->setValue(null, []);
+        self::resetContexts();
     }
 
     protected function tearDown(): void
     {
-        new ReflectionProperty(ProcessContext::class, 'values')->setValue(null, []);
+        self::resetContexts();
     }
 
     public function testKeepsFieldsInTheOrderTheyWereFirstSet(): void
@@ -145,5 +146,11 @@ final class DiagnosticContextTest extends TestCase
         self::assertSame([
             'scope' => 'process',
         ], DiagnosticContext::all());
+    }
+
+    private static function resetContexts(): void
+    {
+        new ReflectionProperty(ProcessContext::class, 'values')->setValue(null, []);
+        new ReflectionProperty(ThreadContext::class, 'storages')->setValue(null, null);
     }
 }
