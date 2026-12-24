@@ -87,7 +87,7 @@ bool(false)
 
 ## 文档
 
-开发者文档用完整示例（包括 Swoole 协程）介绍容器和执行值，以及不要这样做的事情：[SuperKernel Context](https://github.com/super-kernel/.github/blob/main/docs/components/context.zh-CN.md)。
+开发者文档用完整示例（包括 Swoole 协程）介绍容器和执行值，以及不要这样做的事情：[SuperKernel Context](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/context.md)。
 
 ## 许可证
 
