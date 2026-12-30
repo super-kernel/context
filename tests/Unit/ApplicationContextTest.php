@@ -42,7 +42,9 @@ final class ApplicationContextTest extends TestCase
     {
         self::assertFalse(class_exists('SuperKernel\\Di\\Provider\\ContainerProvider'));
         $this->expectException(ContainerNotSetException::class);
-        $this->expectExceptionMessageIsOrContains('The application context has no container.');
+        $this->expectExceptionMessageIsOrContains(
+            'The application context has no container. Call ApplicationContext::setContainer() or install super-kernel/di.',
+        );
 
         ApplicationContext::getContainer();
     }
