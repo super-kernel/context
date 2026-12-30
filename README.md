@@ -78,7 +78,7 @@ bool(false)
 
 ## Behavior to know
 
-- `getContainer()` raises `SuperKernel\Context\Exception\ContainerNotSetException` with the message `The application context has no container.` when no container was set and `super-kernel/di` is not installed.
+- `getContainer()` raises `SuperKernel\Context\Exception\ContainerNotSetException` with the message `The application context has no container. Call ApplicationContext::setContainer() or install super-kernel/di.` when no container was set and `super-kernel/di` is not installed.
 - When creating the container fails, `getContainer()` raises `SuperKernel\Context\Exception\ContainerInitializationException` with the message `Unable to initialize the application container through SuperKernel\Di\Provider\ContainerProvider.` and the cause as its previous exception, such as the `BuildRequiredException` of a missing `skernel build`. A later call tries again.
 - `Context` uses the current Swoole coroutine first, then the current Swoole thread, then the process. Values stored outside a coroutine stay for the life of the process until you clear them.
 - `has()` reports a key that holds `null`; `get()` returns the given default only for a missing key.

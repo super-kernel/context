@@ -6,6 +6,13 @@ namespace SuperKernel\Context\Context;
 
 use function array_key_exists;
 
+/**
+ * Stores Context values for the whole process outside a coroutine and a Swoole thread.
+ *
+ * Context selects it there.
+ *
+ * @internal
+ */
 final class ProcessContext
 {
     /** @var array<string, mixed> */

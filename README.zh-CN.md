@@ -78,7 +78,7 @@ bool(false)
 
 ## 需要了解的行为
 
-- 没有设置容器且没有安装 `super-kernel/di` 时，`getContainer()` 抛出 `SuperKernel\Context\Exception\ContainerNotSetException`，消息为 `The application context has no container.`。
+- 没有设置容器且没有安装 `super-kernel/di` 时，`getContainer()` 抛出 `SuperKernel\Context\Exception\ContainerNotSetException`，消息为 `The application context has no container. Call ApplicationContext::setContainer() or install super-kernel/di.`。
 - 创建容器失败时，`getContainer()` 抛出 `SuperKernel\Context\Exception\ContainerInitializationException`，消息为 `Unable to initialize the application container through SuperKernel\Di\Provider\ContainerProvider.`，并以失败原因作为其前一个异常（previous），例如缺少 `skernel build` 时的 `BuildRequiredException`。之后的调用会再次尝试。
 - `Context` 优先使用当前的 Swoole 协程，然后是当前的 Swoole 线程，最后是进程。在协程之外存储的值会在进程的整个生命周期内保留，直到你清除它们。
 - `has()` 对保存了 `null` 的键也报告存在；只有键不存在时，`get()` 才返回给定的默认值。

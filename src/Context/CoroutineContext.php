@@ -12,6 +12,13 @@ use Throwable;
 use function array_key_exists;
 use function class_exists;
 
+/**
+ * Stores Context values in the context of the current Swoole coroutine, so that each coroutine has its own.
+ *
+ * Context selects it inside a coroutine.
+ *
+ * @internal
+ */
 final class CoroutineContext
 {
     private const string STORAGE_KEY = self::class;

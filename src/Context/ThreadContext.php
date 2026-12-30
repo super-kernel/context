@@ -10,6 +10,13 @@ use SuperKernel\Context\Runtime\ThreadIdentity;
 
 use function array_key_exists;
 
+/**
+ * Stores Context values for the current Swoole thread outside a coroutine.
+ *
+ * Context selects it in a Swoole thread.
+ *
+ * @internal
+ */
 final class ThreadContext
 {
     /** @var ArrayObject<int, array<string, mixed>>|null */

@@ -50,6 +50,9 @@ final class ApplicationContext
             }
         }
 
-        throw new ContainerNotSetException('The application context has no container.');
+        throw new ContainerNotSetException(
+            'The application context has no container. Call ApplicationContext::setContainer() or install '
+            . 'super-kernel/di.',
+        );
     }
 }
