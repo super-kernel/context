@@ -56,7 +56,7 @@ var_dump(Context::has('request-id'));
 Run the script:
 
 ```bash
-php bin/context.php
+skernel php bin/context.php
 ```
 
 It prints:
