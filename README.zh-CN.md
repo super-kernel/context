@@ -56,7 +56,7 @@ var_dump(Context::has('request-id'));
 运行脚本：
 
 ```bash
-php bin/context.php
+skernel php bin/context.php
 ```
 
 它会打印：
